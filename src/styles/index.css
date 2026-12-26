@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@theme {
+  --color-navy: #1D2A3D;
+  --color-navy-deep: #131c2a;
+  --color-ivory: #E8E2D6;
+  --color-terra: #B9745F;
+  --color-terra-deep: #8f5441;
+  --color-white: #FFFFFF;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+}
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-variant-numeric: lining-nums; }
+  body { @apply bg-white font-sans text-navy antialiased; overflow-x: clip; }
+  h1,h2,h3 { @apply font-serif font-medium; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-terra); outline-offset: 3px; }
+  ::selection { background: var(--color-terra); color: #fff; }
+}
+@utility eyebrow { @apply text-xs font-semibold uppercase tracking-[0.2em]; }
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14; }
+  .sec { @apply py-20 md:py-32; }
+  .display { @apply text-[clamp(3.2rem,9vw,9rem)] leading-[0.92] tracking-[-0.025em]; }
+  .h2 { @apply font-serif font-medium text-[clamp(2.6rem,5.6vw,5.6rem)] leading-[0.98] tracking-[-0.015em]; }
+  .h3 { @apply font-serif font-medium text-3xl md:text-4xl leading-tight; }
+  .lead { @apply text-lg md:text-xl leading-relaxed max-w-[52ch] opacity-85; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-3 px-7 text-xs font-bold uppercase tracking-[0.16em] transition-colors duration-300 cursor-pointer disabled:opacity-50; }
+  .btn-terra { @apply bg-terra-deep text-white hover:bg-navy; }
+  .btn-line { @apply border border-current hover:bg-ivory hover:text-navy; }
+  .field { @apply w-full border-0 border-b border-navy/35 bg-transparent py-3 text-base outline-none focus:border-terra-deep; }
+  .label { @apply eyebrow block mb-1; }
+  .swipe { @apply flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4; scrollbar-width: thin; }
+}
+.loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #1D2A3D; animation: out .5s ease 1s forwards; pointer-events: none; }
+.loader img { width: min(240px, 55vw); }
+@keyframes out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .loader { display: none; }
+}
